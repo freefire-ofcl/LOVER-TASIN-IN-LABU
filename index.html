@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="ttl">С Новым годом, Labonno 🎆</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Comfortaa:wght@400;700&family=Atma:wght@700&family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(#050818,#1b1346 60%,#4a1d52);min-height:100vh;color:#fff;font-family:Comfortaa,'Hind Siliguri',sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:60px 16px}
+#line{font:700 2.3rem/1.3 Caveat,Atma,cursive;min-height:4em;display:flex;align-items:center;justify-content:center;max-width:520px;text-shadow:0 0 18px #ff6fb5,0 0 4px #000}
+#line.in{animation:in 1.6s both}
+@keyframes in{from{opacity:0;transform:translateY(50px) scale(.7);filter:blur(12px)}}
+#timer{display:flex;gap:8px}
+.u{width:74px;padding:14px 0;border-radius:18px;background:#ffffff18;border:1px solid #ffc2da77;box-shadow:0 0 22px #ff5fa255}
+.u b{display:block;font-size:1.8rem;font-variant-numeric:tabular-nums}.u small{font-size:.65rem;opacity:.8}
+.u b.t{animation:t .5s}@keyframes t{from{transform:translateY(-12px);opacity:.2}}
+#cap{white-space:pre-line;max-width:520px;padding:22px;border-radius:26px 6px;background:#ffffff14;border:1px solid #ffc2da66;font:700 1.55rem/1.4 Caveat,Atma,cursive}
+button{font:700 1rem Comfortaa,'Hind Siliguri',sans-serif;color:#fff;background:#d6437f;border:0;border-radius:30px;padding:12px 24px;cursor:pointer}
+#start{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:#080a20}
+#start div{font-size:7rem;animation:b 1.2s infinite}@keyframes b{20%{transform:scale(1.2)}}
+.hide{display:none!important}
+#wait{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:16px}
+#wait h2{font:700 2rem/1.3 Caveat,Atma,cursive;max-width:520px;text-shadow:0 0 18px #ff6fb5,0 0 4px #000}
+#wt{display:flex;gap:8px}#wt .u{width:calc((100vw - 56px)/4);max-width:74px}
+#lw{position:fixed;top:12px;right:12px;z-index:10;text-align:right}
+#lw .lg{font:700 .75rem Comfortaa,'Hind Siliguri',sans-serif;padding:6px 11px;border-radius:20px;background:#ffffff1f;border:1px solid #ffc2da77;color:#fff;backdrop-filter:blur(6px)}
+#lm{display:none;margin-top:6px;padding:4px;border-radius:14px;background:#1b1346ee;border:1px solid #ffc2da77}
+#lm.open{display:block}
+#lm .lg{display:block;width:100%;text-align:left;background:none;border:0;border-radius:10px;margin:0}
+#lm .lg.on{background:#d6437f}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="lw"><button class="lg" id="lb" aria-label="Language">🌐 RU</button><div id="lm"><button class="lg" data-l="ru">Русский</button><button class="lg" data-l="bn">বাংলা</button></div></div>
+<div id="wait"><div style="font-size:4rem">⏳</div><h2 id="wh"></h2><div id="wt"><div class="u"><b id="wd">0</b><small id="wdl"></small></div><div class="u"><b id="wh2">0</b><small id="whl"></small></div><div class="u"><b id="wm">0</b><small id="wml"></small></div><div class="u"><b id="ws">0</b><small id="wsl"></small></div></div></div>
+<div id="start" class="hide"><div>🎁</div><p id="sp">Labonno, это для тебя</p><button id="go">Открыть ✨</button></div>
+<main class="hide">
+<div id="line"></div>
+<div id="timer"></div>
+<div id="cap">The way I spent this year so beautifully and happily with you, I have only one wish—to spend every year of my life just like this, by your side. I want you beside me in every day and every moment. No matter how much time changes, I want you to be a part of every new chapter of my life. I wish to spend my whole life with you.
+Happy New Year, my wife Labonno. ❤</div>
+<button id="again">Посмотреть ещё раз 🔁</button>
+</main>
+<script>
+const $=s=>document.querySelector(s),c=$('#c'),x=c.getContext('2d'),R=Math.random;
+let W,H,P=[],K=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();onresize=size;
+const stars=Array.from({length:90},()=>[R(),R(),R()*7]),snow=Array.from({length:60},()=>[R(),R(),1+R()*2.5]);
+function boom(px,py,h=R()*360,shape){const n=shape?70:90;
+for(let i=0;i<n;i++){const a=i/n*6.283;let dx,dy;
+if(shape){dx=16*Math.sin(a)**3/3.2;dy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/3.2}
+else{const v=1+R()*5;dx=Math.cos(a)*v;dy=Math.sin(a)*v}
+P.push({x:px,y:py,dx,dy,l:1,h:h+R()*25})}tone(90+R()*60,.05)}
+const rocket=(tx=W*(.15+R()*.7),ty=H*(.12+R()*.35),h,s)=>K.push({x:tx,y:H,ty,h,s});
+function words(t){const o=document.createElement('canvas');o.width=300;o.height=120;const g=o.getContext('2d');
+g.font="bold 90px Comfortaa,'Hind Siliguri',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(t,150,60,290);
+const d=g.getImageData(0,0,300,120).data,k=Math.min(W,520)/300;
+for(let j=0;j<120;j+=4)for(let i=0;i<300;i+=4)if(d[(j*300+i)*4+3]>128)P.push({x:W/2,y:H*.22,tx:W/2+(i-150)*k,ty:H*.22+(j-60)*k,l:2.6,h:320+R()*60})}
+(function draw(t){x.clearRect(0,0,W,H);
+for(const s of stars){x.fillStyle=`rgba(255,255,255,${.3+.3*Math.sin(t/600+s[2])})`;x.fillRect(s[0]*W,s[1]*H,2,2)}
+x.fillStyle='#fff9';for(const s of snow){s[1]=(s[1]+s[2]/3000)%1;x.beginPath();x.arc(s[0]*W+Math.sin(t/900+s[2]*9)*15,s[1]*H,s[2],0,7);x.fill()}
+K=K.filter(k=>{k.y-=9;x.fillStyle='#ffe9a8';x.fillRect(k.x,k.y,3,14);if(k.y>k.ty)return 1;boom(k.x,k.y,k.h,k.s);return 0});
+P=P.filter(p=>p.l>0);
+for(const p of P){if(p.tx!=null){p.x+=(p.tx-p.x)*.05;p.y+=(p.ty-p.y)*.05;p.l-=.008}else{p.x+=p.dx;p.y+=p.dy;p.dy+=.035;p.dx*=.98;p.dy*=.98;p.l-=.011}
+x.fillStyle=`hsla(${p.h},100%,70%,${Math.min(1,p.l)})`;x.beginPath();x.arc(p.x,p.y,2.3,0,7);x.fill()}
+requestAnimationFrame(draw)})(0);
+let ac;
+function tone(f,v=.06){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+1);o.connect(g).connect(ac.destination);o.start();o.stop(n+1)}
+const say=s=>{const l=$('#line');cur=s;l.textContent=s?tr(s):'';l.classList.remove('in');l.offsetWidth;l.classList.add('in')};
+const salvo=(n,gap=250,h,s)=>{for(let i=0;i<n;i++)later(()=>rocket(undefined,undefined,h,s),i*gap)};
+let T=[];const later=(f,ms)=>T.push(setTimeout(f,ms));
+const TX={ru:{ttl:'С Новым годом, Labonno 🎆',sp:'Labonno, это для тебя',go:'Открыть ✨',cap:'The way I spent this year so beautifully and happily with you, I have only one wish—to spend every year of my life just like this, by your side. I want you beside me in every day and every moment. No matter how much time changes, I want you to be a part of every new chapter of my life. I wish to spend my whole life with you.\nHappy New Year, my wife Labonno. ❤',again:'Посмотреть ещё раз 🔁',name:'Labonno',year:'2027',ny:'С Новым годом! 🎉',wh:'До Нового года осталось…',dl:'дн.',hl:'ч.',ml:'мин.',sl:'сек.',
+s0:'Привет, Labonno… 🌙',s1:'Скоро наступит Новый год…',s2:'и я думаю о тебе 💭',s3:'Между нами большое расстояние 🌍',s4:'но одно твоё сообщение…',s5:'делает мой день прекрасным ☀️',s6:'Каждый огонёк этого салюта — для тебя',s7:'С Новым годом, Labonno! 🎆',s8:'Нажми на небо, чтобы запустить салют ✨'},
+bn:{ttl:'নতুন বছরের শুভেচ্ছা, Labonno 🎆',sp:'Labonno, এটা তোমার জন্য',go:'খোলো ✨',cap:'The way I spent this year so beautifully and happily with you, I have only one wish—to spend every year of my life just like this, by your side. I want you beside me in every day and every moment. No matter how much time changes, I want you to be a part of every new chapter of my life. I wish to spend my whole life with you.\nHappy New Year, my wife Labonno. ❤',again:'আরেকবার দেখো 🔁',name:'Labonno',year:'২০২৭',ny:'শুভ নতুন বছর! 🎉',wh:'নতুন বছর আসতে আর বাকি…',dl:'দিন',hl:'ঘণ্টা',ml:'মিনিট',sl:'সেকেন্ড',
+s0:'হ্যালো, Labonno… 🌙',s1:'নতুন বছর আসতে আর বেশি দেরি নেই…',s2:'আর আমি তোমার কথা ভাবছি 💭',s3:'আমাদের মাঝে অনেক দূরত্ব 🌍',s4:'কিন্তু তোমার একটা মেসেজই…',s5:'আমার দিনটাকে সুন্দর করে দেয় ☀️',s6:'এই আতশবাজির প্রতিটি আলো — তোমার জন্য',s7:'শুভ নতুন বছর, Labonno! 🎆',s8:'আকাশে ক্লিক করো, আতশবাজি ছুটবে ✨'}};
+let L='ru',cur='';const tr=k=>TX[L][k],num=n=>L=='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):n;
+const scenes=[
+[0,'s0',()=>salvo(2,900)],
+[7,'',()=>words(tr('name'))],
+[14,'s1',()=>salvo(5,800)],
+[23,'s2',()=>salvo(4,700,330,true)],
+[32,'s3',()=>salvo(5,800,210)],
+[41,'s4',()=>salvo(3,1200,50)],
+[50,'s5',()=>salvo(10,400,40)],
+[59,'s6',()=>salvo(18,350)],
+[69,'',()=>words('❤')],
+[75,'',()=>words(tr('year'))],
+[82,'s7',()=>salvo(25,220)],
+[90,'s8',()=>salvo(6,900)]];
+function setLang(l){L=l;document.documentElement.lang=l=='bn'?'bn':'ru';
+for(const[id,k]of[['ttl','ttl'],['sp','sp'],['go','go'],['cap','cap'],['again','again']])$('#'+id).textContent=tr(k);
+$('#lb').textContent='🌐 '+(l=='bn'?'বাং':'RU');
+document.querySelectorAll('#lm .lg').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
+for(const[id,k]of[['wh','wh'],['wdl','dl'],['whl','hl'],['wml','ml'],['wsl','sl']])$('#'+id).textContent=tr(k);tick();
+if(cur)$('#line').textContent=tr(cur);
+try{document.fonts.load('700 90px "Hind Siliguri"');document.fonts.load('700 20px Atma')}catch(e){}
+try{localStorage.setItem('lang',l)}catch(e){}}
+$('#lb').onclick=e=>{e.stopPropagation();$('#lm').classList.toggle('open')};
+document.querySelectorAll('#lm .lg').forEach(b=>b.onclick=e=>{e.stopPropagation();setLang(b.dataset.l);$('#lm').classList.remove('open')});
+addEventListener('click',e=>{if(!e.target.closest('#lw'))$('#lm').classList.remove('open')});
+$('#go').onclick=()=>{try{ac=new AudioContext}catch(e){}$('#start').classList.add('hide');let i=0;const mel=[392,494,587,784,659,587,494,440];setInterval(()=>tone(mel[i++%8],.025),700);count()};
+addEventListener('click',e=>{if(ac&&!e.target.closest('button'))rocket(e.clientX,e.clientY)});
+function count(){T.forEach(clearTimeout);T=[];P=[];K=[];scrollTo(0,0);
+for(let i=0;i<10;i++)later(()=>{say('');$('#timer').innerHTML='<div class="u" style="width:140px"><b class="t" style="font-size:4rem">'+num(10-i)+'</b></div>';tone(660,.08)},i*1000);
+later(()=>{$('#timer').innerHTML='';boom(W/2,H*.3);say('ny');salvo(8,200)},10000);
+later(play,13000)}
+function play(){T.forEach(clearTimeout);T=[];for(const[s,m,f]of scenes)later(()=>{say(m);f()},s*1000)}
+$('#again').onclick=count;
+const TARGET=Date.UTC(2026,11,31,21,0,0);// 00:00 1 Jan 2027 Moscow time (UTC+3)
+let WI,taps=0;
+function ready(){clearInterval(WI);$('#wait').classList.add('hide');$('#start').classList.remove('hide');$('main').classList.remove('hide')}
+function tick(){const d=TARGET-Date.now();if(d<=0){ready();return}const s=Math.floor(d/1000),p=n=>num(String(n).padStart(2,'0'));
+$('#wd').textContent=num(Math.floor(s/86400));$('#wh2').textContent=p(Math.floor(s%86400/3600));$('#wm').textContent=p(Math.floor(s%3600/60));$('#ws').textContent=p(s%60)}
+$('#wh').onclick=()=>{if(++taps>=5)ready()};
+WI=setInterval(tick,250);
+let sv;try{sv=localStorage.getItem('lang')}catch(e){}setLang(sv=='bn'?'bn':'ru');
+</script></body></html>
